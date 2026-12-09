@@ -59,6 +59,7 @@
                     <span class="icon node"><i class="fa-brands fa-node-js"></i></span>
                 </div>
                 <div class="avatar-placeholder">
+                    <!-- Replace the initials with <img src="profile.jpg" alt="Sandali Kawmudi"> when the photo is ready. -->
                     <span>SK</span>
                 </div>
             </div>
@@ -140,6 +141,112 @@
         <h2 class="section-title">Projects</h2>
         <div class="projects-grid">
 
+            <div class="project-card featured">
+                <div class="project-image debit-note-bg">
+                    <div class="proj-icon"><i class="fa-solid fa-receipt"></i></div>
+                    <span class="badge">In Progress</span>
+                </div>
+                <div class="project-content">
+                    <h3>Debit Note System</h3>
+                    <p>A debit note system for handling claims.</p>
+                    <div class="project-tech">
+                        <span>TypeScript</span>
+                        <span>Next.js</span>
+                        <span>React</span>
+                        <span>Tailwind CSS</span>
+                        <span>Drizzle ORM</span>
+                        <span>PostgreSQL</span>
+                        <span>PGlite (development)</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="proj-date"><i class="fa-regular fa-calendar"></i> Aug 2026 - Present</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image surgical-bid-bg">
+                    <div class="proj-icon"><i class="fa-solid fa-file-contract"></i></div>
+                </div>
+                <div class="project-content">
+                    <h3>Surgical Annual Bid Information System</h3>
+                    <p>A web-based system that supports the surgical annual bidding process, including tender management, document generation, and procurement activities.</p>
+                    <div class="project-tech">
+                        <span>JavaScript</span>
+                        <span>React</span>
+                        <span>Vite</span>
+                        <span>Node.js</span>
+                        <span>Express</span>
+                        <span>MySQL</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="proj-date"><i class="fa-regular fa-calendar"></i> Aug - Nov 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image smart-campus-bg">
+                    <div class="proj-icon"><i class="fa-solid fa-building-columns"></i></div>
+                </div>
+                <div class="project-content">
+                    <h3>Smart Campus API</h3>
+                    <p>A Java API for a smart campus application.</p>
+                    <div class="project-tech">
+                        <span>Java</span>
+                        <span>JAX-RS (Jersey)</span>
+                        <span>Apache Tomcat</span>
+                        <span>Maven</span>
+                        <span>Jackson</span>
+                        <span>In-Memory Storage</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="proj-date"><i class="fa-regular fa-calendar"></i> Mar - Apr 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image chargeup-bg">
+                    <div class="proj-icon"><i class="fa-solid fa-bolt"></i></div>
+                </div>
+                <div class="project-content">
+                    <h3>ChargeUp</h3>
+                    <p>A peer-to-peer platform for sharing and booking EV charging points. Includes map-based discovery, real-time availability, secure auth, payments, and user ratings.</p>
+                    <div class="project-tech">
+                        <span>React Native</span>
+                        <span>Node.js</span>
+                        <span>MongoDB</span>
+                        <span>Google Maps API</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="proj-date"><i class="fa-regular fa-calendar"></i> Sep 2025 - Mar 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image estate-agent-bg">
+                    <div class="proj-icon"><i class="fa-solid fa-house"></i></div>
+                </div>
+                <div class="project-content">
+                    <h3>Estate Agent Web Application</h3>
+                    <p>A web application for browsing real estate listings and viewing property details.</p>
+                    <div class="project-tech">
+                        <span>JavaScript</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>React</span>
+                        <span>React Router</span>
+                        <span>Vite</span>
+                        <span>Local JSON Data</span>
+                    </div>
+                    <div class="project-meta">
+                        <span class="proj-date"><i class="fa-regular fa-calendar"></i> Dec 2025 - Jan 2026</span>
+                    </div>
+                </div>
+            </div>
+
             <div class="project-card">
                 <div class="project-image learnquest-bg">
                     <div class="proj-icon"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -171,26 +278,6 @@
                     </div>
                     <div class="project-meta">
                         <span class="proj-date"><i class="fa-regular fa-calendar"></i> Oct - Nov 2024</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card featured">
-                <div class="project-image chargeup-bg">
-                    <div class="proj-icon"><i class="fa-solid fa-bolt"></i></div>
-                    <span class="badge">In Progress</span>
-                </div>
-                <div class="project-content">
-                    <h3>ChargeUp</h3>
-                    <p>A peer-to-peer platform for sharing and booking EV charging points. Includes map-based discovery, real-time availability, secure auth, payments, and user ratings.</p>
-                    <div class="project-tech">
-                        <span>React Native</span>
-                        <span>Node.js</span>
-                        <span>MongoDB</span>
-                        <span>Google Maps API</span>
-                    </div>
-                    <div class="project-meta">
-                        <span class="proj-date"><i class="fa-regular fa-calendar"></i> Sep 2025 - Present</span>
                     </div>
                 </div>
             </div>
@@ -278,9 +365,10 @@
     document.addEventListener("DOMContentLoaded", () => {
         const sections = document.querySelectorAll("section[id]");
         const navLinks = document.querySelectorAll(".link-ul a");
-        const headerHeight = document.querySelector(".head").offsetHeight;
+        const header = document.querySelector(".head");
 
-        window.addEventListener("scroll", () => {
+        function updateActiveLink() {
+            const headerHeight = header.offsetHeight;
             let current = "";
             sections.forEach(section => {
                 const sectionTop = section.offsetTop - headerHeight - 20;
@@ -295,7 +383,11 @@
                     link.classList.add("active");
                 }
             });
-        });
+        }
+
+        window.addEventListener("scroll", updateActiveLink);
+        window.addEventListener("resize", updateActiveLink);
+        updateActiveLink();
 
         // Scroll reveal
         const observer = new IntersectionObserver((entries) => {

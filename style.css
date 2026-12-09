@@ -5,6 +5,7 @@
     --black: #0b0b0b;
     --white: #ffffff;
     --gray: #b5b5b5;
+    --header-height: 80px;
 }
 
 * {
@@ -17,13 +18,16 @@ body {
     background-color: var(--black);
     color: var(--white);
     font-family: 'Sora', sans-serif;
-    overflow-x: hidden;
-    padding-top: 20px;
+    overflow-wrap: anywhere;
 }
 
 /* ========== HEADER ========== */
+html {
+    scroll-padding-top: var(--header-height);
+}
+
 header {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     width: 100%;
@@ -34,8 +38,8 @@ header {
 }
 
 .head {
-    height: 80px;
-    padding: 0 60px;
+    height: var(--header-height);
+    padding: 0 clamp(16px, 4vw, 60px);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -117,21 +121,22 @@ header {
 
 /* ========== HERO ========== */
 .main {
-    margin: 140px 180px;
+    padding: clamp(32px, 6vh, 88px) clamp(16px, 7vw, 140px);
 }
 
 .container {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 100px;
-    flex-wrap: wrap;
+    gap: clamp(24px, 5vw, 80px);
+    max-width: 1320px;
+    margin-inline: auto;
 }
 
 .hi h1 {
     color: var(--white);
     font-family: 'Orbitron', sans-serif;
-    font-size: 48px;
+    font-size: clamp(30px, 4.2vw, 48px);
     letter-spacing: 2px;
     margin-bottom: 15px;
 }
@@ -139,7 +144,7 @@ header {
 .main h3 {
     font-family: 'Orbitron', sans-serif;
     color: var(--red);
-    font-size: 22px;
+    font-size: clamp(16px, 2.1vw, 22px);
     margin-bottom: 25px;
 }
 
@@ -193,14 +198,17 @@ header {
 /* Avatar (hero) */
 .Me {
     position: relative;
-    width: 380px;
-    height: 380px;
-    flex-shrink: 0;
+    --avatar-area: clamp(250px, 32vw, 440px);
+    --icon-size: clamp(28px, 3.2vw, 42px);
+    --orbit-radius: calc(var(--avatar-area) / 2 - var(--icon-size) / 2 - 2px);
+    width: var(--avatar-area);
+    aspect-ratio: 1;
 }
 
 .avatar-placeholder {
-    width: 280px;
-    height: 280px;
+    width: 67%;
+    aspect-ratio: 1;
+    overflow: hidden;
     border-radius: 50%;
     background: linear-gradient(135deg, #1a1a1a, #2a0000);
     border: 3px solid var(--red);
@@ -220,10 +228,17 @@ header {
     text-shadow: 0 0 20px rgba(225,6,0,0.6);
 }
 
+.avatar-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .orbit {
     position: absolute;
-    width: 380px;
-    height: 380px;
+    width: 100%;
+    height: 100%;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -236,8 +251,9 @@ header {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 42px;
-    height: 42px;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin: calc(var(--icon-size) / -2);
     background: var(--black);
     border: 1px solid var(--red);
     border-radius: 50%;
@@ -247,7 +263,6 @@ header {
     font-size: 18px;
     color: var(--white);
     cursor: pointer;
-    transform-origin: 0 0;
     transition: 0.3s ease;
 }
 
@@ -256,13 +271,13 @@ header {
     box-shadow: 0 0 15px var(--red);
 }
 
-.html   { transform: rotate(0deg)   translate(190px); }
-.js     { transform: rotate(51deg)  translate(190px); }
-.css    { transform: rotate(103deg) translate(190px); }
-.python { transform: rotate(154deg) translate(190px); }
-.java   { transform: rotate(206deg) translate(190px); }
-.react  { transform: rotate(257deg) translate(190px); }
-.node   { transform: rotate(309deg) translate(190px); }
+.html   { transform: rotate(0deg)   translateX(var(--orbit-radius)); }
+.js     { transform: rotate(51deg)  translateX(var(--orbit-radius)); }
+.css    { transform: rotate(103deg) translateX(var(--orbit-radius)); }
+.python { transform: rotate(154deg) translateX(var(--orbit-radius)); }
+.java   { transform: rotate(206deg) translateX(var(--orbit-radius)); }
+.react  { transform: rotate(257deg) translateX(var(--orbit-radius)); }
+.node   { transform: rotate(309deg) translateX(var(--orbit-radius)); }
 
 .html i   { color: #e34f26; }
 .css i    { color: #1572b6; }
@@ -387,7 +402,7 @@ header {
 
 .skills-col {
     flex: 1;
-    min-width: 280px;
+    min-width: min(280px, 100%);
 }
 
 .skills-cat {
@@ -433,7 +448,7 @@ header {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 40px;
 }
 
@@ -477,6 +492,10 @@ header {
 .learnquest-bg { background: linear-gradient(135deg, #0d1a2e, #1a3a5c); }
 .traffic-bg    { background: linear-gradient(135deg, #1a1a00, #2a2a00); }
 .chargeup-bg   { background: linear-gradient(135deg, #1a0d00, #3a1a00); }
+.surgical-bid-bg { background: linear-gradient(135deg, #102326, #184b47); }
+.estate-agent-bg { background: linear-gradient(135deg, #201528, #412653); }
+.smart-campus-bg { background: linear-gradient(135deg, #101c31, #243a64); }
+.debit-note-bg { background: linear-gradient(135deg, #28171a, #49262a); }
 
 .proj-icon {
     font-size: 54px;
@@ -703,41 +722,33 @@ header {
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 1100px) {
-    .main, .about, .skills-section, .projects, #contact {
+    .about, .skills-section, .projects, #contact {
         padding-left: 40px;
         padding-right: 40px;
     }
     .about-content { gap: 50px; }
 }
 
-@media (min-width: 601px) and (max-width: 1024px) {
-    .head { flex-direction: column-reverse; gap: 14px; }
-    .link-ul, .sco-ul { display: none; }
-    .main { margin: 70px 20px; }
-    .container { flex-direction: column-reverse; text-align: center; }
+@media (max-width: 800px) {
+    :root { --header-height: 100px; }
+    .head { flex-direction: column; justify-content: center; gap: 8px; }
+    .logo h1 { font-size: 22px; }
+    .link-ul { gap: clamp(4px, 2vw, 16px); padding: 7px 10px; }
+    .link-ul li a { font-size: clamp(11px, 2.8vw, 14px); }
+    .sco { display: none; }
+    .container { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .Me { grid-row: 1; --avatar-area: clamp(200px, 46vw, 320px); max-width: 100%; }
+    .main p { margin-inline: auto; }
+    .btn { justify-content: center; }
+    .contact-content { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
 
 @media (max-width: 600px) {
-    body { overflow-x: hidden; }
-    .head { flex-direction: column; gap: 14px; padding: 18px 16px; }
-    .logo h1 { font-size: 22px; }
-    .link-ul, .sco-ul { display: none; }
-    .main { margin: 60px 14px 40px; }
-    .container { flex-direction: column-reverse; align-items: center; text-align: center; gap: 34px; }
-    .main p { font-size: 13.5px; max-width: 320px; margin: 0 auto 28px; }
-    .btn { flex-direction: column; align-items: center; gap: 14px; }
-    .btn a { width: 100%; max-width: 280px; padding: 14px 0; text-align: center; border-radius: 32px; }
-    .Me { width: 200px; height: 200px; }
-    .avatar-placeholder { width: 145px; height: 145px; font-size: 36px; }
-    .orbit { width: 200px; height: 200px; animation-duration: 32s; }
-    .icon { width: 26px; height: 26px; font-size: 12px; }
-    .html   { transform: rotate(0deg)   translate(100px); }
-    .js     { transform: rotate(51deg)  translate(100px); }
-    .css    { transform: rotate(103deg) translate(100px); }
-    .python { transform: rotate(154deg) translate(100px); }
-    .java   { transform: rotate(206deg) translate(100px); }
-    .react  { transform: rotate(257deg) translate(100px); }
-    .node   { transform: rotate(309deg) translate(100px); }
+    .main p { font-size: 13.5px; margin-bottom: 28px; }
+    .btn { gap: 12px; }
+    .btn a { padding-inline: 16px; }
+    .avatar-placeholder { font-size: 36px; }
+    .icon { font-size: 13px; }
     .about { padding: 80px 20px; }
     .about-content { flex-direction: column; gap: 36px; }
     .skills-section { padding: 60px 20px; }
@@ -745,7 +756,6 @@ header {
     .projects-grid { grid-template-columns: 1fr; gap: 22px; }
     .section-title { font-size: 28px; margin-bottom: 44px; }
     #contact { padding: 40px 20px 80px; }
-    .contact-content { grid-template-columns: 1fr; gap: 40px; }
     .footer { padding: 18px 10px; }
     .footer p { font-size: 12px; }
 }
