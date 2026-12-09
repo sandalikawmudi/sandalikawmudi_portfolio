@@ -126,7 +126,7 @@ header {
 
 .container {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(38vw, 440px));
     align-items: center;
     gap: clamp(24px, 5vw, 80px);
     max-width: 1320px;
@@ -201,7 +201,8 @@ header {
     --avatar-area: clamp(250px, 32vw, 440px);
     --icon-size: clamp(28px, 3.2vw, 42px);
     --orbit-radius: calc(var(--avatar-area) / 2 - var(--icon-size) / 2 - 2px);
-    width: var(--avatar-area);
+    width: 100%;
+    max-width: var(--avatar-area);
     aspect-ratio: 1;
 }
 
@@ -321,10 +322,15 @@ header {
     flex-wrap: wrap;
 }
 
+.about-img {
+    width: min(250px, 100%);
+    flex: 0 1 250px;
+}
+
 .about-avatar {
     position: relative;
-    width: 250px;
-    height: 250px;
+    width: 100%;
+    aspect-ratio: 1;
     border-radius: 50%;
     background: linear-gradient(135deg, #1a1a1a, #2a0000);
     border: 3px solid var(--red);
@@ -339,9 +345,25 @@ header {
     text-shadow: 0 0 20px rgba(225,6,0,0.6);
 }
 
+.about-avatar img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.about-avatar > span {
+    position: relative;
+    z-index: 2;
+}
+
 .avatar-ring {
     position: absolute;
     inset: -14px;
+    z-index: 3;
     border-radius: 50%;
     border: 2px dashed rgba(225,6,0,0.35);
     animation: spin 20s linear infinite;
@@ -737,7 +759,7 @@ header {
     .link-ul li a { font-size: clamp(11px, 2.8vw, 14px); }
     .sco { display: none; }
     .container { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-    .Me { grid-row: 1; --avatar-area: clamp(200px, 46vw, 320px); max-width: 100%; }
+    .Me { grid-row: 1; --avatar-area: clamp(180px, 46vw, 320px); }
     .main p { margin-inline: auto; }
     .btn { justify-content: center; }
     .contact-content { grid-template-columns: minmax(0, 1fr); gap: 40px; }
